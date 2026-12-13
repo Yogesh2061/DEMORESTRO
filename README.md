@@ -1,101 +1,103 @@
 # DEMORESTO
 
-A QR menu and table-ordering system for a local restaurant:
-- **Guests** scan the QR on their table and use their phone, with no login. They can browse the menu in English or Nepali, order, follow their food live, call a waiter, see and split the bill, and review what they ate.
-- **The kitchen** sees orders appear instantly on a board.
-- **Waiters** get calls and "ready" alerts on their phones.
-- **The owner** runs the place from a dashboard: sales, open tables, menu, QR codes, reviews, rates.
+**QR menu and table ordering for restaurants.** Guests scan the code on their table and order from their own phone, with no app to install and no sign-up. The kitchen, the waiters and the owner see every order, call and payment the moment it happens.
 
-Stack: MERN with TypeScript (React + Vite, Express 5, MongoDB/Mongoose, Socket.io). It runs as a local demo on one laptop.
+DEMORESTO is a working demo. It runs on one laptop, and phones connect over the restaurant's Wi-Fi. It's in English and Nepali throughout.
 
-## Run it
+## A visit, start to finish
+
+1. **Scan.** The guest scans the QR card on the table. The menu opens on their phone, already set to that table, and they can join the free Wi-Fi in one tap.
+2. **Browse.** Every dish has a photo, a price, a veg or non-veg mark, its spice level and a star rating. Guests can search, filter (veg only, under Rs 300, popular) and switch between English and नेपाली.
+3. **Order.** They choose half or full plate, add extras, ask for less spice, leave a note for the kitchen, and send the order.
+4. **Track.** The order moves live from Received to Preparing, Ready and Served. Guests can order more rounds, and everything goes on one bill.
+5. **Call a waiter.** Guests can ask for water, help, the bill or a table clean-up. The waiter's phone alerts them, and the guest sees who is coming.
+6. **Pay.** The bill shows every round, with the service charge and VAT. Guests can split it equally or by what each person ate, then pay with eSewa, Khalti or Fonepay, or at the counter. They can save the bill as a PDF or share it.
+7. **Review.** Guests rate each dish they were served, add photos, and can send a private note that only the manager sees.
+
+## Four screens, one live system
+
+**Guests:** the phone experience above. Nothing to download.
+
+**Kitchen board** (a tablet or TV)
+- Columns for New, Preparing and Ready.
+- A chime and a screen flash for each new order.
+- A timer on every ticket that turns red when an order is running late.
+- One tap moves an order to the next stage.
+- Dishes can be marked sold out, and the guest menus update straight away.
+
+**Waiters** (their phones)
+- A live queue of table calls.
+- A "ready to serve" list from the kitchen.
+
+**Owner dashboard** (laptop or phone)
+- **Today:** live sales, open tables and bill settling (cash, card, Fonepay, Khalti, eSewa).
+- **Trends:** a 14-day sales chart, best sellers and how guests paid.
+- **Menu:** dishes in English and Nepali, with photos, sizes, extras and spice levels.
+- **Tables:** printable QR table cards, two per A4 page.
+- **Reviews:** replies to guests and a private feedback inbox.
+- **Settings:** Wi-Fi details, service charge and VAT rates, payment QR codes and staff PINs.
+
+The staff screens can be added to a phone or tablet's home screen, where they open like an app.
+
+## What it changes for a restaurant
+
+- **No menu reprints.** Change a price or mark a dish sold out, and every phone shows it immediately.
+- **Fewer trips to the table.** Orders go straight to the kitchen, and waiters only walk over when they're called.
+- **No bill arguments.** Splitting, service charge and VAT are worked out for the guest.
+- **Faster table turnover.** Guests pay from their phone, and the table frees up on its own once the bill is paid.
+- **Honest feedback.** Ratings for each dish, plus private notes that don't end up as public complaints.
+
+## Built with
+
+React and TypeScript (Vite, Tailwind CSS, Motion) for the screens. Node.js with Express, MongoDB and Socket.io for the server and live updates. The server recalculates every price itself, so a phone can't change what it pays.
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org) 22 or newer. [MongoDB](https://www.mongodb.com/try/download/community) is optional: without it, the app downloads and runs its own copy the first time.
 
 ```bash
 npm install
-npm run demo         # builds the app and serves everything on :4000 (use this to show it off)
-npm run dev          # while developing: API server on :4000 + web app with hot reload on :5173
+npm run demo
 ```
 
-`npm run demo` prints the address phones should open (the laptop's Wi-Fi IP). The table QR codes on the owner's Tables page point there. Staff screens can be added to a phone's home screen and open as their own app (Kitchen, Waiter, Owner).
+Open the address it prints (on the laptop, `http://localhost:4000`). To use phones, connect them to the same Wi-Fi and scan a table QR from the launcher page.
 
-Open **http://localhost:5173**:
-
-| Screen | Where | PIN |
+| Screen | Address | PIN |
 |---|---|---|
-| Guest (scan the table QR) | launcher page → pick a table | none |
-| Kitchen board (tablet/TV) | `/kitchen` | 1111 |
-| Waiter screen (phone) | `/waiter` | 2222 |
-| Owner dashboard (laptop or phone) | `/owner` | 9999 |
+| Guest | Pick a table on the launcher page | none |
+| Kitchen | `/kitchen` | 1111 |
+| Waiter | `/waiter` | 2222 |
+| Owner | `/owner` | 9999 |
 
-Try this: open the kitchen and waiter screens in their own windows, order from a table, and watch it travel through New → Preparing → Ready → Served. Then settle the table from the owner dashboard: the guest's phone shows a thank-you screen.
+**Online payments** use eSewa's and Khalti's test modes, so no real money moves.
+- **eSewa** works as is. Test login: `9711111111` / `Test@123`, MPIN `1122`, token `123456`.
+- **Khalti** needs a free test merchant key in `.env`. See [.env.example](.env.example) for this and other options.
 
-The owner dashboard has five sections:
-- **Today:** sales, open tables with a settle-bill panel, food waiting to be served, 14-day sales chart, best sellers, payment mix.
-- **Menu:** add and edit dishes in English and Nepali, with photo, sizes, extras, spice, veg, popular and sold-out. Also add, rename, reorder and delete categories.
-- **Tables:** add, remove or replace table QR codes, and print table cards (two per A4 page). The QR address defaults to the laptop's Wi-Fi IP.
-- **Reviews:** rating summary, replies that guests see under the dish, and private feedback meant only for the owner.
-- **Settings:** name, logo, Wi-Fi with a live QR preview, service charge and VAT with an example bill, payment QR images, and staff PINs.
+**Before a real restaurant uses it:**
+- Change the staff PINs.
+- Set `JWT_SECRET` and `DEMO=0` in `.env`.
+- Serve it over HTTPS.
+- Switch to live payment keys.
 
-**Phones:** join the same Wi-Fi as the laptop and open the Network address Vite prints (e.g. `http://192.168.x.x:5173`). Then scan a table QR on the launcher page.
-
-### Database
-
-The server uses the first of these it finds:
-1. `MONGODB_URI`, if set;
-2. a MongoDB already running on this machine (`127.0.0.1:27017`, database `demoresto`);
-3. an embedded MongoDB stored in `apps/server/.data`. The first run downloads MongoDB once (large download).
-
-The demo menu is loaded automatically the first time. **Reset demo data** on the launcher page wipes orders, calls and reviews.
-
-### Other commands
+<details>
+<summary>For developers</summary>
 
 ```bash
-npm test             # bill maths + Wi-Fi QR unit tests
-npm run check:live   # end-to-end check of the live flow (server must be running)
-npm run dev:mock     # guest screens only, with a simulated kitchen, no server needed
+npm run dev          # API on :4000 and the web app with hot reload on :5173
+npm run dev:mock     # guest screens only, with a simulated kitchen and no server
+npm test             # bill maths and Wi-Fi QR unit tests
+npm run check:live   # end-to-end check of the live order flow (server must be running)
 ```
 
-PINs can be changed on the owner's Settings page. Other options go in a `.env` file: see [.env.example](.env.example).
-
-### Online payments (test mode)
-
-On the bill, Khalti and eSewa open their real checkout pages in **test mode**: no real money moves. The server checks every payment with the provider before marking it paid. A table can pay in parts (for example one share each), and the table closes by itself once everything is paid.
-
-- **eSewa** works with no setup (eSewa's public test merchant). Log in with eSewa ID `9711111111`, password `Test@123`, MPIN `1122`, token `123456`.
-- **Khalti** needs a free test merchant account: sign up at https://test-admin.khalti.com (OTP `987654`) and put its secret key in `.env` as `KHALTI_SECRET_KEY`. Test login: Khalti ID `9800000000`, MPIN `1111`, OTP `987654`.
-- Both need an internet connection. Everything else works offline. `PAYMENTS=off` hides online checkout and leaves the QR codes.
-
-### Before a real restaurant uses it
-
-This is a demo. Before real guests use it:
-
-- Change the staff PINs from the defaults (1111, 2222, 9999) on the owner's Settings page.
-- Set `JWT_SECRET` and `DEMO=0` in `.env`. `DEMO=0` turns off "Reset demo data", which anyone can call while it is on.
-- Serve it over HTTPS, and use live Khalti/eSewa merchant keys instead of the test ones.
-
-## Status
-
-| Phase | What | State |
-|---|---|---|
-| 1 | Guest screens: welcome + Wi-Fi QR, menu, cart, live tracking, call waiter, bill/split/PDF, reviews, Nepali | Done |
-| 2 | Express + MongoDB + Socket.io backend (server-side pricing, call cooldown, review eligibility, photo uploads) | Done |
-| 3 | Kitchen board (sound + flash, timers, sold-out panel) and waiter screen (calls, ready-to-serve) | Done |
-| 4 | Owner dashboard: today's sales + settle bills, menu editing, tables + printable QRs, reviews + replies, settings (Wi-Fi, rates, payment QRs, PINs) | Done |
-| 5 | Khalti/eSewa test checkout (pay in parts, auto-settle), home-screen install, `npm run demo` | Done |
-
-## Layout
-
 ```
-packages/shared   types, bill maths (pricing.ts), request validation (schemas.ts), Wi-Fi QR (wifi.ts), demo menu (seed.ts)
-apps/server       Express API (routes.ts → services.ts, owner.ts), Mongoose models, Socket.io rooms (realtime.ts), staff PIN auth
-apps/web          React app: guest screens, /kitchen, /waiter, /owner; API clients in src/lib/api (http + mock)
+packages/shared   shared types, bill maths, request validation, demo menu
+apps/server       Express API, MongoDB models, Socket.io live updates, staff PIN login, payments
+apps/web          React app: guest screens, /kitchen, /waiter, /owner
 ```
 
-Points to know:
-- All money is integer paisa.
-- The server always recalculates prices from the database. The price a phone sends is ignored.
-- Service charge and VAT come from the restaurant's settings, not from code.
+All money is stored in paisa (whole numbers). Service charge and VAT come from the owner's settings, not from code.
+</details>
 
 ## Credits
 
-Dish photos are from [Unsplash](https://unsplash.com) under the Unsplash License. Photographers are listed in `apps/web/public/menu/CREDITS.json`. Payment QR codes in the demo are placeholders and do not take real payments.
+Dish photos are from [Unsplash](https://unsplash.com) (Unsplash License). The photographers are listed in `apps/web/public/menu/CREDITS.json`. The payment QR codes in the demo are placeholders and don't take real payments.

@@ -47,3 +47,6 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Local-only notes (the old developer README)
+README.local.md
