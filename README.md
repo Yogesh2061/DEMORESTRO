@@ -70,7 +70,7 @@ Open the address it prints (on the laptop, `http://localhost:4000`). To use phon
 | Owner | `/owner` | 9999 |
 
 **Online payments** use eSewa's and Khalti's test modes, so no real money moves.
-- **eSewa** works as is. Test login: `9711111111` / `Test@123`, MPIN `1122`, token `123456`.
+- **eSewa** works as is. Test login:
 - **Khalti** needs a free test merchant key in `.env`. See [.env.example](.env.example) for this and other options.
 
 **Before a real restaurant uses it:**
