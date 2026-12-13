@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import '@fontsource/yatra-one/devanagari-400.css';
+@import '@fontsource/yatra-one/latin-400.css';
+@import '@fontsource/mukta/devanagari-400.css';
+@import '@fontsource/mukta/devanagari-600.css';
+@import '@fontsource/mukta/devanagari-700.css';
+@import '@fontsource/mukta/latin-400.css';
+@import '@fontsource/mukta/latin-600.css';
+@import '@fontsource/mukta/latin-700.css';
+
+@theme {
+  /* Dhaka-maroon surfaces */
+  --color-maroon-950: #22060c;
+  --color-maroon-900: #3b0d16;
+  --color-maroon-800: #55141f;
+  --color-maroon-700: #6f1e2b;
+  --color-maroon-600: #8a2b3a;
+  /* Lokta paper */
+  --color-lokta: #f4e4c8;
+  --color-lokta-dim: #d2bd9c;
+  --color-lokta-ink: #2a1a12;
+  /* Accents */
+  --color-marigold: #f2a11f;
+  --color-marigold-deep: #d9820f;
+  --color-copper: #c7743e;
+  --color-rhodo: #e2483d;
+  --color-pine: #3e9b6a;
+
+  --font-display: 'Yatra One', 'Mukta', serif;
+  --font-body: 'Mukta', system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-maroon-950);
+    color: var(--color-lokta);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-marigold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* The phone column: centered on large screens so the demo also reads well on a laptop. */
+.app-column {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  min-height: 100dvh;
+  position: relative;
+  background:
+    radial-gradient(120% 60% at 50% 0%, #4a1019 0%, transparent 60%),
+    var(--color-maroon-900);
+  box-shadow: 0 0 0 1px #ffffff0d, 0 30px 80px #0008;
+}
+
+/* Lokta paper: subtle fibrous grain on the cream surfaces */
+.paper {
+  background-color: var(--color-lokta);
+  color: var(--color-lokta-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Torn/zig-zag receipt edges */
+.receipt-edge-bottom {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printable table QR cards: two A5-sized cards per A4 page. Everything else is hidden. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #2a1a12 !important;
+  }
+  #root {
+    display: none !important;
+  }
+  .qr-card {
+    box-sizing: border-box;
+    height: 147mm;
+    padding: 14mm 0 0;
+    overflow: hidden;
+    break-inside: avoid;
+    border-bottom: 1px dashed #c9b79a;
+  }
+  .qr-card:nth-child(2n) {
+    border-bottom: 0;
+    break-after: page;
+  }
+}

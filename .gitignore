@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+.vite/
+
+# Local data: the embedded database and uploaded photos (dish/review/logo/QR images)
+.data/
+uploads/
+
+# Secrets and local settings (keep .env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Test and coverage output
+coverage/
+test-results/
+playwright-report/
+
+# Promo video, its screenshots, tools and voiceover scripts: kept on this machine only
+promo/
+
+# Screenshots and screen recordings
+*.mp4
+*.mov
+*.webm
+Screenshot*.png
+screenshots/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local settings
+.claude/settings.local.json

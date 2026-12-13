@@ -1,0 +1,22 @@
+{
+  "name": "demoresto",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,magenta \"npm run dev -w @demoresto/server\" \"npm run dev -w @demoresto/web\"",
+    "demo": "npm run build -w @demoresto/web && npm run start -w @demoresto/server",
+    "dev:mock": "cross-env VITE_API=mock npm run dev -w @demoresto/web",
+    "check:live": "node apps/server/scripts/realtime-check.mjs",
+    "build": "npm run build -w @demoresto/web",
+    "test": "npm run test -w @demoresto/shared",
+    "typecheck": "npm run typecheck -w @demoresto/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0"
+  }
+}
